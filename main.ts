@@ -14,6 +14,9 @@ function validate(line) {
   if (line.includes('\n') || line.includes('\r')) {
     throw new Error('entry must be a single line');
   }
+  if (line !== line.trim()) {
+    throw new Error('entry must not have leading or trailing whitespace');
+  }
   if (line.length > MAX_ENTRY_CHARS) {
     throw new Error(`entry is ${line.length} chars, over the ${MAX_ENTRY_CHARS} char limit`);
   }
